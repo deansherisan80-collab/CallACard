@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-ssr
+*.local
+
+# Build caches
+*.tsbuildinfo
+
+# Local, machine-specific Claude settings
+.claude/settings.local.json

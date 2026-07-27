@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-on-surface antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  /* Atmospheric obsidian table backdrop with an emerald spotlight. */
+  .table-bg {
+    background:
+      radial-gradient(90% 60% at 50% -10%, rgba(78, 222, 163, 0.08) 0%, transparent 55%),
+      radial-gradient(120% 80% at 50% 120%, rgba(16, 185, 129, 0.06) 0%, transparent 60%),
+      theme('colors.background');
+  }
+
+  .glass-panel {
+    background: rgba(29, 32, 38, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .linen-texture {
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(0, 0, 0, 0.04) 0px,
+      rgba(0, 0, 0, 0.04) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+
+  /* Casino green felt where the cards are dealt. */
+  .casino-felt {
+    background:
+      radial-gradient(70% 55% at 50% -8%, rgba(78, 222, 163, 0.16) 0%, transparent 55%),
+      repeating-linear-gradient(
+        45deg,
+        rgba(0, 0, 0, 0.05) 0px,
+        rgba(0, 0, 0, 0.05) 2px,
+        transparent 2px,
+        transparent 4px
+      ),
+      radial-gradient(120% 100% at 50% 0%, #167a58 0%, #0e5a41 32%, #0a3d2c 66%, #06251b 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(78, 222, 163, 0.14),
+      inset 0 3px 26px rgba(0, 0, 0, 0.5);
+  }
+
+  .casino-felt-vignette {
+    background: radial-gradient(75% 65% at 50% 45%, transparent 52%, rgba(0, 0, 0, 0.55) 100%);
+  }
+
+  /* Dark rail surrounding the felt. */
+  .felt-rail {
+    background: linear-gradient(145deg, #2b2f37 0%, #14171d 55%, #0b0e14 100%);
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .pb-safe {
+    padding-bottom: max(theme('spacing.md'), env(safe-area-inset-bottom));
+  }
+
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'liga';
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
